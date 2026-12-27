@@ -1,0 +1,16 @@
+{
+  "name": "rivet-offline-manual",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node build-manual.mjs",
+    "check": "node ../scripts/release-metadata.mjs --check && node ../scripts/make-guide-examples.mjs --check && node ../scripts/check-dataset-example.mjs && node build-manual.mjs"
+  },
+  "devDependencies": {
+    "marked": "18.4.0"
+  }
+}

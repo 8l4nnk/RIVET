@@ -1,0 +1,1 @@
+default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-aZ834SDUZsn51rHU030cR28VNVapyqMON1+vUlXnexs='; img-src data:; font-src data:; base-uri 'none'; frame-ancestors 'none'

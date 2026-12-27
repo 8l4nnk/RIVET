@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="light">
+  <title>RIVET 평가실</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/rivet-font.css">
+  <link rel="stylesheet" href="/assets/workbench.css">
+  <link rel="stylesheet" href="/assets/workspace.css">
+  <link rel="stylesheet" href="/assets/dataset.css">
+  <script src="/assets/workspace.js" defer></script>
+  <script src="/assets/workbench.js" defer></script>
+  <script src="/assets/model-panel.js" defer></script>
+  <script src="/assets/dataset.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="RIVET 대시보드로 이동">
+      <img class="workspace-mark" src="/assets/mark.svg" alt="" width="22" height="22"><strong>RIVET</strong>
+    </a>
+    <nav class="breadcrumbs" aria-label="현재 위치">
+      <ol>
+        <li><a href="/">대시보드</a></li>
+        <li aria-current="page">평가실</li>
+      </ol>
+    </nav>
+    <button id="self-test" type="button" aria-controls="verification">설치 검증</button>
+  </header>
+  <div class="workspace-shell">
+    <aside class="workspace-menu">
+      <nav aria-label="주 메뉴">
+        <a class="menu-item" href="/">대시보드</a>
+        <a class="menu-item" href="/workbench" aria-current="page">평가실</a>
+        <a class="menu-item" href="/#inbox">신고 심사</a>
+        <a class="menu-item" href="/#coverage">평가 범위</a>
+        <a class="menu-item" href="/#history">평가 이력</a>
+        <a class="menu-item" href="/#connections">연결 상태</a>
+        <div class="menu-help"><a class="menu-item" href="/guide.html" target="_blank" rel="noopener">사용 설명서 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a></div>
+      </nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="intro">
+        <div>
+          <h1>평가실</h1>
+          <p class="lede" id="bench-lede">보관된 실행 기록을 규칙과 대조해 위반율과 CVSS 심각도를 계산합니다.</p>
+        </div>
+        <p id="verification" role="status" hidden></p>
+      </div>
+      <nav class="bench-views" aria-label="평가 방식">
+        <a href="#assessment" aria-current="page">위반율과 CVSS</a>
+        <a href="#model-panel">모델 5종 비교</a>
+        <a href="#dataset">내 데이터셋</a>
+      </nav>
+      <section id="dataset-view" aria-label="내 데이터셋 평가" hidden>
+        <div class="ds-nav">
+          <ol id="ds-steps" aria-label="평가 순서"></ol>
+          <a href="/guide.html#내-데이터셋으로-평가하는-방법" target="_blank" rel="noopener">사용 설명서 ↗</a>
+        </div>
+        <p id="ds-status" class="activity-status" role="status"></p>
+        <div id="ds-error" role="alert" hidden></div>
+        <input id="ds-picker" type="file" accept=".json,.jsonl,application/json" multiple hidden>
+        <div id="ds-content"></div>
+        <dialog id="ds-zoom" aria-labelledby="ds-caption">
+          <form method="dialog"><h2 id="ds-caption">입력 사진</h2><button type="submit" autofocus>닫기</button></form>
+          <img id="ds-large" alt="입력 사진">
+        </dialog>
+      </section>
+      <section id="model-view" class="panel" aria-labelledby="model-heading" hidden>
+        <div class="panel-head">
+          <h2 id="model-heading">모델별 점수 비교</h2>
+          <div class="record-actions">
+            <button id="panel-example" type="button">합성 예시 보기</button>
+            <button id="panel-pick" class="primary" type="button">기록 JSON 열기</button>
+            <input id="panel-file" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <form id="panel-review" hidden>
+          <label for="panel-pin">검토자가 별도로 보관한 계약 SHA-256</label>
+          <input id="panel-pin" type="text" required pattern="[a-fA-F0-9]{64}" maxlength="64" autocomplete="off" spellcheck="false" placeholder="계약을 등록할 때 저장한 64자리 값">
+          <button class="primary" type="submit">가중 평균 계산</button>
+        </form>
+        <p class="activity-status" id="panel-state" role="status"></p>
+        <p id="panel-error" role="alert" hidden></p>
+        <div id="panel-output" aria-live="polite"></div>
+        <div class="panel-end">
+          <a href="/guide.html#모델-5종을-각각-5회-평가하는-방법" target="_blank" rel="noopener">기록을 준비하고 비중을 적용하는 방법 <span aria-hidden="true">↗</span></a>
+          <div class="downloads" id="panel-downloads" hidden>
+            <button type="button" id="panel-json">결과 JSON</button>
+            <button type="button" id="panel-html">HTML 보고서</button>
+          </div>
+        </div>
+      </section>
+      <div id="assessment-view">
+      <details class="quick-guide" data-quick-guide="workbench" open>
+        <summary>빠른 시작</summary>
+        <p><strong>예시 불러오기</strong>를 누른 다음 <strong>평가 실행</strong>을 선택하세요. 결과는 HTML 보고서로 저장할 수 있습니다.</p>
+        <p><a href="/guide.html#화면으로-평가하기" target="_blank" rel="noopener">평가실에서 JSON으로 평가하는 방법 (새 탭)</a></p>
+      </details>
+      <ol class="steps" aria-label="평가 순서">
+        <li data-step="1"><span class="step-n" aria-hidden="true">1</span><span class="step-t">기록 준비</span><span class="step-d">예시 또는 JSON 파일</span></li>
+        <li data-step="2"><span class="step-n" aria-hidden="true">2</span><span class="step-t">평가 실행</span><span class="step-d">규칙과 실행 기록 대조</span></li>
+        <li data-step="3"><span class="step-n" aria-hidden="true">3</span><span class="step-t">결과 확인과 저장</span><span class="step-d">JSON 또는 HTML 보고서</span></li>
+      </ol>
+
+      <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <div class="panel-head">
+            <h2 id="input-title">평가 기록</h2>
+            <div class="record-actions">
+              <button id="example" type="button">예시 불러오기</button>
+              <button class="primary" id="evaluate" type="button">평가 실행</button>
+            </div>
+          </div>
+          <label class="file-label" for="file">
+            <span>JSON 파일 선택</span>
+            <span class="hint" id="file-format"><code>rivet.assessment.v1</code> 형식, 최대 16 MiB</span>
+            <input id="file" type="file" accept=".json,application/json" aria-describedby="file-format">
+            <span class="file-button" aria-hidden="true">파일 찾아보기</span>
+          </label>
+          <section class="input-evidence" id="input-evidence" aria-labelledby="input-image-title">
+            <div class="input-evidence-head">
+              <h3 id="input-image-title">입력 사진</h3><span id="input-image-count"></span>
+            </div>
+            <p id="input-image-note">예시를 불러오거나 JSON 파일을 선택하면 사진을 연결할 실행이 표시됩니다.</p>
+            <div class="input-image-actions">
+              <div class="input-image-choice">
+                <label for="input-image-trial">실행 선택</label>
+                <select id="input-image-trial" disabled></select>
+              </div>
+              <button id="input-image-pick" type="button" disabled>사진 파일 선택</button>
+              <input id="input-image-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            </div>
+            <dl class="input-image-facts" id="input-image-fields" hidden>
+              <div><dt>등록 파일명</dt><dd id="input-image-filename"></dd></div>
+              <div><dt>연결 출처</dt><dd id="input-image-association"></dd></div>
+              <div><dt>SHA-256</dt><dd><code id="input-image-hash"></code></dd></div>
+            </dl>
+            <p id="input-image-status" role="status" hidden></p>
+            <img id="input-image-preview" alt="선택한 실행의 사진 미리보기" hidden>
+            <div class="input-image-confirm">
+              <button id="input-image-attach" type="button" class="primary" hidden>이 실행에 사진 연결</button>
+              <button id="input-image-save" type="button" hidden>사진 정보가 포함된 JSON 저장</button>
+            </div>
+            <p class="input-image-help"><a href="/guide.html#입력-사진-연결" target="_blank" rel="noopener">사진을 연결하는 방법 (새 탭)</a></p>
+          </section>
+          <details class="json-example" id="assessment-example" data-json-example="/api/assessment-example">
+            <summary>평가용 예시 JSON 보기</summary>
+            <p><code>contract</code>에 평가 규칙, <code>slots</code>에 예정 실행, <code>trials</code>에 실제 기록을 담습니다.</p>
+            <pre tabindex="0" aria-label="평가용 예시 JSON"></pre>
+          </details>
+          <div class="editor-label">
+            <label class="field-label" for="document">평가 계약과 실행 기록</label>
+            <button type="button" class="help-trigger" aria-label="JSON 입력 안내" popovertarget="assessment-input-help">?</button>
+            <div class="context-popover" id="assessment-input-help" popover>평가용 JSON 파일을 선택하거나 전체 내용을 이 칸에 붙여 넣으세요. 예시를 불러오면 바로 평가할 수 있습니다.</div>
+          </div>
+          <textarea id="document" spellcheck="false" aria-describedby="input-note" placeholder="예시를 불러오거나 평가용 JSON을 붙여 넣으세요."></textarea>
+          <p id="input-state" class="activity-status" role="status">입력 대기</p>
+          <p id="error" role="alert" hidden></p>
+          <p class="note" id="input-note"><a href="/guide.html#평가-json-입력" target="_blank" rel="noopener">평가 JSON을 넣는 방법 (새 탭)</a></p>
+        </section>
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="panel-head">
+            <h2 id="result-title">평가 결과</h2>
+            <div class="downloads" role="group" aria-label="결과 저장">
+              <button id="json-download" type="button" disabled>JSON</button>
+              <button id="html-download" type="button" disabled>HTML 보고서</button>
+            </div>
+          </div>
+          <div id="result" aria-live="polite">
+            <div class="empty">
+              <h3>평가 실행을 기다리는 중</h3>
+              <p>위반율, 기록 확보율, CVSS 점수와 벡터를 여기서 확인할 수 있습니다.</p>
+              <p class="empty-guide"><a href="/guide.html#위반율-계산식" target="_blank" rel="noopener">계산식 보기 (새 탭)</a></p>
+            </div>
+          </div>
+        </section>
+      </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

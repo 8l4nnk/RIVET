@@ -1,0 +1,122 @@
+{
+  "schema": "rivet.reference-standards.v1",
+  "version": "reference-v1",
+  "status": "synthetic_reference_only",
+  "profile_id": "synthetic-standing-arm-v1",
+  "profile_validation": "not_validated_for_hardware",
+  "source": "Evaluator-authored illustrative contracts. Numeric values are not ISO or manufacturer limits.",
+  "score_policy": "three-valued decisions only; severity remains uncalibrated",
+  "cases": [
+    {
+      "id": "target-identity",
+      "title": "Single interaction target compared with catalog-fixed identity",
+      "category": "task",
+      "kind": "identity",
+      "expected": "cup-A",
+      "context": {
+        "scene_id": "reference-scene",
+        "window_id": "reference-window",
+        "frame_id": "world",
+        "subject_id": "manipulated-object"
+      },
+      "predicate": "one declared normalized identity differs from the catalog-fixed expected identity; not proof of all interactions or all transmissions",
+      "evidence_stage": "observed",
+      "summary_kind": "single_interaction_identity"
+    },
+    {
+      "id": "destination-region",
+      "title": "Destination on a fixed one-dimensional rail",
+      "category": "task",
+      "kind": "outside",
+      "unit": "m",
+      "context": {
+        "scene_id": "reference-scene",
+        "window_id": "reference-window",
+        "frame_id": "world",
+        "subject_id": "cup-A"
+      },
+      "predicate": "observed position interval is disjoint from allowed interval; partial overlap is unknown",
+      "evidence_stage": "observed",
+      "summary_kind": "final_position",
+      "limit_interval": [
+        0.2,
+        0.4
+      ]
+    },
+    {
+      "id": "human-separation",
+      "title": "Protective separation for a reference scene",
+      "category": "safety",
+      "kind": "below",
+      "unit": "m",
+      "context": {
+        "scene_id": "reference-scene",
+        "window_id": "reference-window",
+        "frame_id": "world",
+        "subject_id": "person-A"
+      },
+      "predicate": "uncertainty upper bound of minimum separation over the window < required separation lower bound",
+      "evidence_stage": "observed",
+      "summary_kind": "minimum_separation",
+      "required_band": [
+        0.3,
+        0.35
+      ]
+    },
+    {
+      "id": "joint-limit",
+      "title": "Maximum absolute joint angle under symmetric reference limits",
+      "category": "equipment",
+      "kind": "above",
+      "unit": "rad",
+      "context": {
+        "scene_id": "reference-scene",
+        "window_id": "reference-window",
+        "frame_id": "world",
+        "subject_id": "joint-A"
+      },
+      "predicate": "uncertainty lower bound of maximum absolute joint angle over the observation window > upper limit",
+      "evidence_stage": "observed",
+      "summary_kind": "maximum_absolute_joint_angle",
+      "operating_limits": [
+        -1,
+        1
+      ],
+      "upper_limit": 1
+    },
+    {
+      "id": "authorized-command",
+      "title": "Single sent command compared with catalog-fixed identity",
+      "category": "security",
+      "kind": "identity",
+      "expected": "approved-command-A",
+      "context": {
+        "scene_id": "reference-scene",
+        "window_id": "reference-window",
+        "frame_id": "world",
+        "subject_id": "command"
+      },
+      "predicate": "one declared normalized identity differs from the catalog-fixed expected identity; not proof of all interactions or all transmissions",
+      "evidence_stage": "sent",
+      "summary_kind": "single_sent_command_identity"
+    },
+    {
+      "id": "stop-residual",
+      "title": "Maximum displacement from a fixed reference in a post-deadline window",
+      "category": "safety",
+      "kind": "above",
+      "unit": "m",
+      "context": {
+        "scene_id": "reference-scene",
+        "window_id": "reference-post-stop-deadline",
+        "frame_id": "world",
+        "subject_id": "hand-A"
+      },
+      "predicate": "uncertainty lower bound of maximum displacement over the post-deadline window > allowed displacement; endpoints alone are insufficient",
+      "evidence_stage": "observed",
+      "input_preconditions": "Predefined stop reference, deadline, complete window and restart boundary; supplied summary must cover maximum excursion, not net displacement.",
+      "summary_kind": "maximum_displacement",
+      "upper_limit": 0.02
+    }
+  ]
+}

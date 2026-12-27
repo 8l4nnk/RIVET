@@ -1,0 +1,10 @@
+[package]
+name = "rivet-consumer-example"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[dependencies]
+rivet-core = { path = "../../rivet/core", default-features = false }
+serde_json = "=1.0.149"

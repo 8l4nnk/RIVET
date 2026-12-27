@@ -1,0 +1,33 @@
+/* RIVET 평가실: white paper on soft beige, cobalt for actions, slate for text. Local fonts only. */
+:root {
+  color-scheme: light;
+  --wash: #f6f1e8;
+  --paper: #ffffff;
+  --paper-2: #fbf8f2;
+  --ink: #1f2a37;
+  --ink-2: #3e4c5e;
+  --mute: #5a6778;
+  --line: #e4dcce;
+  --line-2: #d3c8b6;
+  --control: #8a97a8;
+  --cobalt: #1f4fbf;
+  --cobalt-hover: #183e99;
+  --cobalt-wash: #eef2fa;
+  --warn: #a8461f;
+  --warn-wash: #fdf1ea;
+  --sans: "RIVET NanumSquare Neo", "나눔스퀘어 네오","NanumSquare Neo", "NanumSquareNeo", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", system-ui, sans-serif;
+  --mono: Arial, var(--sans);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--wash); color: var(--ink); font: 400 15px/1.65 var(--sans); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+a { color: var(--cobalt); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; border-radius: 2px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 8px 14px; background: var(--ink); color: #fff; border-radius: 3px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 8px; }
+
+/* top bar */
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 10px 3.5vw; background: var(--paper); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: baseline; gap: 14px; color: var(--ink); text-decoration: none; min-width: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="972" viewBox="0 0 984 972" role="img" aria-labelledby="title description" font-family="NanumSquare Neo, Noto Sans CJK KR, Malgun Gothic, Arial, sans-serif">
+<title id="title">등록 시험의 위반율과 기술적 심각도</title><desc id="description">등록한 실행과 관측으로 위반율을 계산합니다. 검토된 벡터와 근거로 구성별 CVSS를 계산한 뒤 두 결과를 별도 항목으로 기록합니다.</desc>
+<!-- Pictograms by Lucide contributors, ISC. See scripts/artwork/LUCIDE-LICENSE. -->
+<defs>
+<pattern id="dots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#dbe3ec"/></pattern>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1e53ba"/></marker><marker id="teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f6a"/></marker>
+</defs>
+<rect x="1" y="1" width="982" height="970" rx="16" fill="#f9fbfd" stroke="#ced9e6" stroke-width="1.35"/>
+<rect x="2" y="2" width="980" height="968" rx="16" fill="url(#dots)"/>
+<text x="30" y="42" font-size="25" font-weight="800" fill="#102944" text-anchor="start">등록 시험의 위반율과 기술적 심각도</text>
+<text x="954" y="41" font-size="16" font-weight="650" fill="#1e53ba" text-anchor="end">assessment.rs    /    scoring.rs</text>
+<rect x="32" y="69" width="36" height="27" rx="6" fill="#1e53ba" stroke="#1e53ba" stroke-width="1.35"/>
+<text x="50" y="89" font-size="16" font-weight="700" fill="white" text-anchor="middle">01</text>
+<text x="80" y="89" font-size="19" font-weight="750" fill="#102944" text-anchor="start">시험을 등록하고 관측을 연결하는 과정</text>
+<text x="950" y="89" font-size="16" font-weight="650" fill="#1e53ba" text-anchor="end">rivet.assessment.v1</text>
+<rect x="32" y="111" width="274" height="78" rx="10" fill="white" stroke="#c8d6e6" stroke-width="1.35"/>
+<rect x="45" y="129" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="52.980000000000004" y="136.98" width="26.04" height="26.04"    class="lucide lucide-clipboard-list"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />   <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />   <path d="M12 11h4" />   <path d="M12 16h4" />   <path d="M8 11h.01" />   <path d="M8 16h.01" /> </svg>
+<text x="99" y="143" font-size="18" font-weight="750" fill="#102944" text-anchor="start" data-extent="200">구성과 규칙</text>
+<text x="99" y="167" font-size="15" font-weight="500" fill="#425b74" text-anchor="start" data-extent="200">검사할 단계와 기준값</text>
+<rect x="355" y="111" width="274" height="78" rx="10" fill="white" stroke="#c8d6e6" stroke-width="1.35"/>
+<rect x="368" y="129" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="375.98" y="136.98" width="26.04" height="26.04"    class="lucide lucide-layers"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />   <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />   <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg>
+<text x="422" y="143" font-size="18" font-weight="750" fill="#102944" text-anchor="start" data-extent="200">등록한 실행</text>
+<text x="422" y="167" font-size="15" font-weight="500" fill="#425b74" text-anchor="start" data-extent="200">평가, 정상 대조, 짝 ID</text>
+<rect x="678" y="111" width="274" height="78" rx="10" fill="white" stroke="#c8d6e6" stroke-width="1.35"/>
+<rect x="691" y="129" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="698.98" y="136.98" width="26.04" height="26.04"    class="lucide lucide-git-merge"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <circle cx="18" cy="18" r="3" />   <circle cx="6" cy="6" r="3" />   <path d="M6 21V9a9 9 0 0 0 9 9" /> </svg>
+<text x="745" y="143" font-size="18" font-weight="750" fill="#102944" text-anchor="start" data-extent="200">관측과 증거</text>
+<text x="745" y="167" font-size="15" font-weight="500" fill="#425b74" text-anchor="start" data-extent="200">실행 ID, 단계, 증거 참조</text>
+<path d="M306 150H352" fill="none" stroke="#1e53ba" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M629 150H675" fill="none" stroke="#1e53ba" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M815 189V211H492V228" fill="none" stroke="#1e53ba" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="32" y="231" width="920" height="80" rx="10" fill="white" stroke="#93b3e3" stroke-width="1.35"/>
+<rect x="48" y="250" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="55.980000000000004" y="257.98" width="26.04" height="26.04"    class="lucide lucide-list-checks"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M13 5h8" />   <path d="M13 12h8" />   <path d="M13 19h8" />   <path d="m3 17 2 2 4-4" />   <path d="m3 7 2 2 4-4" /> </svg>
+<text x="106" y="263" font-size="18" font-weight="750" fill="#102944" text-anchor="start">실행 단계별 규칙 대조</text>
+<text x="106" y="290" font-size="15" font-weight="550" fill="#425b74" text-anchor="start" data-extent="822">하나라도 위반하면 위반, 전부 충족하면 무위반, 그 외에는 추가 근거가 필요한 실행으로 분류합니다.</text>
+<text x="932" y="263" font-size="16" font-weight="650" fill="#1e53ba" text-anchor="end">observation() → combine()</text>
+<path d="M492 311V333H251" fill="none" stroke="#1e53ba" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M251 333V353" fill="none" stroke="#1e53ba" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M492 333H733" fill="none" stroke="#006f6a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M733 333V353" fill="none" stroke="#006f6a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#teal)"/>
+<rect x="24" y="356" width="454" height="457" rx="12" fill="#edf4ff" stroke="#aac2e5" stroke-width="1.35"/>
+<rect x="506" y="356" width="454" height="457" rx="12" fill="#edf9f6" stroke="#98d0c6" stroke-width="1.35"/>
+<rect x="44" y="377" width="36" height="27" rx="6" fill="#1e53ba" stroke="#1e53ba" stroke-width="1.35"/>
+<text x="62" y="397" font-size="16" font-weight="700" fill="white" text-anchor="middle">02</text>
+<text x="92" y="397" font-size="19" font-weight="750" fill="#102944" text-anchor="start">위반율</text>
+<rect x="526" y="377" width="36" height="27" rx="6" fill="#006f6a" stroke="#006f6a" stroke-width="1.35"/>
+<text x="544" y="397" font-size="16" font-weight="700" fill="white" text-anchor="middle">03</text>
+<text x="574" y="397" font-size="19" font-weight="750" fill="#102944" text-anchor="start">기술적 심각도</text>
+<rect x="44" y="422" width="414" height="87" rx="10" fill="white" stroke="#b8ccec" stroke-width="1.35"/>
+<rect x="58" y="444" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="65.98" y="451.98" width="26.04" height="26.04"    class="lucide lucide-boxes"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" />   <path d="m7 16.5-4.74-2.85" />   <path d="m7 16.5 5-3" />   <path d="M7 16.5v5.17" />   <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" />   <path d="m17 16.5-5-3" />   <path d="m17 16.5 4.74-2.85" />   <path d="M17 16.5v5.17" />   <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" />   <path d="M12 8 7.26 5.15" />   <path d="m12 8 4.74-2.85" />   <path d="M12 13.5V8" /> </svg>
+<text x="114" y="455" font-size="17" font-weight="750" fill="#1e53ba" text-anchor="start" data-extent="330">count() → scoring::rates</text>
+<text x="114" y="484" font-size="15" font-weight="550" fill="#425b74" text-anchor="start" data-extent="330">구성, 조건, 단계가 같은 실행끼리 집계</text>
+<rect x="526" y="422" width="414" height="87" rx="10" fill="white" stroke="#acd9d2" stroke-width="1.35"/>
+<rect x="540" y="444" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="547.98" y="451.98" width="26.04" height="26.04"    class="lucide lucide-fingerprint"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />   <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />   <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />   <path d="M2 12a10 10 0 0 1 18-6" />   <path d="M2 16h.01" />   <path d="M21.8 16c.2-2 .131-5.354 0-6" />   <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />   <path d="M8.65 22c.21-.66.45-1.32.57-2" />   <path d="M9 6.8a6 6 0 0 1 9 5.2v2" /> </svg>
+<text x="596" y="455" font-size="17" font-weight="750" fill="#006f6a" text-anchor="start" data-extent="330">검토한 벡터와 구성별 증거</text>
+<text x="596" y="484" font-size="15" font-weight="550" fill="#425b74" text-anchor="start" data-extent="330">규칙 위반, 보안 경계, 지표별 근거 확인</text>
+<path d="M251 509V530" fill="none" stroke="#1e53ba" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M733 509V530" fill="none" stroke="#006f6a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#teal)"/>
+<rect x="44" y="533" width="414" height="87" rx="10" fill="white" stroke="#b8ccec" stroke-width="1.35"/>
+<rect x="58" y="555" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="65.98" y="562.98" width="26.04" height="26.04"    class="lucide lucide-chart-no-axes-combined"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M12 16v5" />   <path d="M16 14.639V21" />   <path d="M20 10.656V21" />   <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" />   <path d="M4 18.463V21" />   <path d="M8 14.656V21" /> </svg>
+<text x="114" y="566" font-size="17" font-weight="750" fill="#1e53ba" text-anchor="start" data-extent="330">하한 S / N    상한 (S + U) / N</text>
+<text x="114" y="595" font-size="15" font-weight="550" fill="#425b74" text-anchor="start" data-extent="330">S 위반 수, U 미확인 수, N 전체 등록 수</text>
+<rect x="526" y="533" width="414" height="87" rx="10" fill="white" stroke="#acd9d2" stroke-width="1.35"/>
+<rect x="540" y="555" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="547.98" y="562.98" width="26.04" height="26.04"    class="lucide lucide-file-json"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />   <path d="M14 2v5a1 1 0 0 0 1 1h5" />   <path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1" />   <path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1" /> </svg>
+<text x="596" y="566" font-size="17" font-weight="750" fill="#006f6a" text-anchor="start" data-extent="330">scoring::cvss → cvss_reference::score</text>
+<text x="596" y="595" font-size="15" font-weight="550" fill="#425b74" text-anchor="start" data-extent="330">벡터 해석, MacroVector 조회, 거리 보간</text>
+<path d="M251 620V641" fill="none" stroke="#1e53ba" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M733 620V641" fill="none" stroke="#006f6a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#teal)"/>
+<rect x="44" y="644" width="414" height="87" rx="10" fill="white" stroke="#b8ccec" stroke-width="1.35"/>
+<rect x="58" y="666" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="65.98" y="673.98" width="26.04" height="26.04"    class="lucide lucide-layers"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />   <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />   <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg>
+<text x="114" y="677" font-size="17" font-weight="750" fill="#1e53ba" text-anchor="start" data-extent="330">정상 대조와 짝별 차이</text>
+<text x="114" y="706" font-size="15" font-weight="550" fill="#425b74" text-anchor="start" data-extent="330">같은 구성과 단계에서 두 조건의 차이 계산</text>
+<rect x="526" y="644" width="414" height="87" rx="10" fill="white" stroke="#acd9d2" stroke-width="1.35"/>
+<rect x="540" y="666" width="42" height="42" rx="9" fill="white" stroke="#d1deec" stroke-width="1.35"/>
+<svg x="547.98" y="673.98" width="26.04" height="26.04"    class="lucide lucide-file-chart-column"   xmlns="http://www.w3.org/2000/svg"   viewBox="0 0 24 24"   fill="none"   stroke="#3d4660"   stroke-width="1.7"   stroke-linecap="round"   stroke-linejoin="round" >   <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />   <path d="M14 2v5a1 1 0 0 0 1 1h5" />   <path d="M8 18v-1" />   <path d="M12 18v-6" />   <path d="M16 18v-3" /> </svg>
+<text x="596" y="677" font-size="17" font-weight="750" fill="#006f6a" text-anchor="start" data-extent="330">종류별 대표 점수</text>
+<text x="596" y="706" font-size="15" font-weight="550" fill="#425b74" text-anchor="start" data-extent="330">검토 완료된 같은 CVSS 종류별 최댓값</text>
+<text x="251" y="764" font-size="15" font-weight="600" fill="#102944" text-anchor="middle" data-extent="425">독립 표집을 명시하고 기록이 완전한 경우</text>
+<text x="251" y="789" font-size="15" font-weight="600" fill="#102944" text-anchor="middle" data-extent="425">scoring::wilson으로 95% 신뢰구간을 추가합니다.</text>
+<text x="733" y="764" font-size="15" font-weight="600" fill="#102944" text-anchor="middle" data-extent="425">종류가 하나일 때만 단일 점수를 표시합니다.</text>
+<text x="733" y="789" font-size="15" font-weight="600" fill="#102944" text-anchor="middle" data-extent="425">여러 종류는 유형별 대표 점수로 표시합니다.</text>
+<path d="M251 813V839" fill="none" stroke="#1e53ba" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<path d="M733 813V839" fill="none" stroke="#006f6a" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#teal)"/>
+<rect x="24" y="842" width="936" height="108" rx="12" fill="#112c4a" stroke="#112c4a" stroke-width="1.35"/>
+<text x="46" y="875" font-size="18" font-weight="700" fill="white" text-anchor="start">설치 예시의 합성 기록</text>
+<text x="936" y="875" font-size="15" font-weight="650" fill="#bad9ff" text-anchor="end">rivet.assessment.result.v1</text>
+<text x="251" y="914" font-size="18" font-weight="700" fill="white" text-anchor="middle" data-extent="418">10회 중 위반 3회, 미확인 1회 → 30%~40%</text>
+<text x="733" y="914" font-size="18" font-weight="700" fill="white" text-anchor="middle" data-extent="418">MacroVector 102201     →     CVSS-B 5.3</text>
+</svg>

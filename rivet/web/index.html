@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F6F1E8">
+  <title>RIVET 보안 평가 대시보드</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/rivet-font.css">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/workspace.css">
+  <script src="/assets/workspace.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 이동</a>
+
+  <header class="topbar">
+    <a href="#overview" class="brand" aria-label="RIVET 대시보드로 이동">
+      <img class="workspace-mark" src="/assets/mark.svg" alt="" width="22" height="22">
+      <span class="brand-text">
+        <strong>RIVET</strong>
+      </span>
+    </a>
+
+    <nav class="breadcrumbs" aria-label="현재 위치">
+      <ol>
+        <li><a id="workspace-home" href="#overview">대시보드</a></li>
+        <li id="breadcrumb-section" hidden><a href="#inbox">신고 심사</a></li>
+        <li id="breadcrumb-current" aria-current="page" hidden></li>
+      </ol>
+    </nav>
+  </header>
+
+  <div class="workspace-shell">
+  <aside class="workspace-menu">
+    <nav aria-label="주 메뉴">
+      <button class="menu-item" data-view="overview" aria-current="page">대시보드</button>
+      <a class="menu-item" href="/workbench">평가실</a>
+      <button class="menu-item" data-view="inbox">신고 심사 <span id="nav-count" class="nav-count">0</span></button>
+      <button class="menu-item" data-view="coverage">평가 범위</button>
+      <button class="menu-item" data-view="history">평가 이력</button>
+      <button class="menu-item" data-view="connections">연결 상태</button>
+      <div class="menu-help"><a class="menu-item" href="/guide.html">사용 설명서</a></div>
+    </nav>
+  </aside>
+
+  <main id="main" tabindex="-1" aria-busy="true">
+    <div class="page-head">
+      <div class="page-head-copy">
+        <h1 id="page-title" tabindex="-1">대시보드</h1>
+        <p id="page-description">신고 진행 상황과 평가 기록을 함께 봅니다.</p>
+      </div>
+      <div class="page-head-actions" id="page-actions">
+        <button class="button primary" id="new-submission">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          신고 등록
+        </button>
+      </div>
+    </div>
+
+    <div id="notification" role="status" aria-live="polite" hidden></div>
+
+    <details class="quick-guide" id="quick-guide" data-quick-guide="overview" open>
+      <summary>빠른 시작</summary>
+      <p><a href="/workbench">평가실</a>에서 예시 JSON을 불러와 위반율과 CVSS 계산을 확인하세요. 검토할 기록을 보관하려면 <strong>신고 등록</strong>을 선택하세요.</p>
+      <p><a href="/guide.html#화면으로-평가하기">화면으로 평가하는 방법</a></p>
+    </details>
+
+    <section class="ribbon" aria-label="신고 처리 상태" id="stats"></section>
+
+    <section id="overview-view" aria-label="대시보드">
+      <p class="loading-line">신고 목록과 평가 자료를 불러오는 중입니다…</p>
+    </section>
+
+    <section id="inbox-view" class="inbox-layout" hidden>
+      <section class="inbox-panel" aria-label="신고 목록">
+        <div class="inbox-head">
+          <div class="inbox-head-row">
+            <h2>신고 목록</h2>
+            <button class="text-button" id="refresh">새로고침</button>
+          </div>
+          <div class="inbox-filters">
+            <label class="search-label">
+              <span class="sr-only">신고 검색</span>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+              <input id="search" type="search" placeholder="제목 또는 신고 ID">
+            </label>
+            <label class="filter-label">
+              <span class="sr-only">검토 상태 필터</span>
+              <select id="status-filter">
+                <option value="all">모든 검토 상태</option>
+                <option value="received">접수 후 평가 대기</option>
+                <option value="pending">검토 대기</option>
+                <option value="needs_evidence">증거 보완</option>
+                <option value="confirmed">취약점 인정</option>
+                <option value="dismissed">반려</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="case-list" class="case-list"></div>
+        <p class="inbox-foot"><span class="sample-swatch" aria-hidden="true"></span> 빗금은 합성 샘플을 뜻합니다.</p>
+      </section>
+
+      <article id="case-detail" class="detail-panel" aria-label="신고 상세">
+        <div class="empty-state">신고를 불러오는 중입니다.</div>
+      </article>
+    </section>
+
+    <section id="coverage-view" hidden aria-label="평가 범위"></section>
+    <section id="history-view" hidden aria-label="평가 이력"></section>
+    <section id="connections-view" hidden aria-label="연결 상태">
+      <ol class="connection-route" aria-label="평가 요청 연결 경로">
+        <li data-state="ready">
+          <span class="route-light" aria-hidden="true"></span>
+          <div><strong>브라우저</strong><span>현재 화면</span></div>
+        </li>
+        <li id="api-route" data-state="pending">
+          <span class="route-light" aria-hidden="true"></span>
+          <div><strong>HTTP API</strong><span id="api-route-state">확인 중</span></div>
+        </li>
+        <li id="engine-route" data-state="pending">
+          <span class="route-light" aria-hidden="true"></span>
+          <div><strong>평가 엔진</strong><span id="engine-route-state">확인 중</span></div>
+        </li>
+      </ol>
+      <div class="connection-grid">
+        <section class="connection-panel" aria-labelledby="connection-engine-title">
+          <div class="connection-panel-head">
+            <h2 id="connection-engine-title">평가 엔진</h2>
+            <span id="connection-state" class="connection-state" role="status" data-state="pending">상태 확인 중</span>
+          </div>
+          <p>기록을 읽고 위반율과 CVSS 심각도를 계산하는 서비스입니다.</p>
+          <dl class="connection-facts">
+            <div><dt>버전</dt><dd id="connection-version">확인 중</dd></div>
+            <div><dt>마지막 확인</dt><dd id="connection-time">확인 중</dd></div>
+          </dl>
+          <div class="connection-actions">
+            <button class="button primary" id="connection-self-test" type="button">설치 검증</button>
+            <button class="button" id="connection-refresh" type="button">상태 다시 확인</button>
+            <button class="help-trigger" type="button" aria-label="설치 검증 안내" popovertarget="self-test-help">?</button>
+            <div class="context-popover" id="self-test-help" popover>합성 사례와 CVSS 참조 벡터를 실행합니다. 검사 내역에서 항목별 기대값과 계산값을 비교할 수 있습니다.</div>
+          </div>
+          <p class="connection-feedback" id="connection-verification" role="status" hidden></p>
+          <button class="text-button" id="view-verification-details" type="button" hidden>검사 내역 보기</button>
+        </section>
+
+        <section class="connection-panel" aria-labelledby="connection-api-title">
+          <div class="connection-panel-head"><h2 id="connection-api-title">HTTP API</h2></div>
+          <p>기존 도구에서 JSON을 보내고 평가 결과와 보고서를 받습니다.</p>
+          <dl class="connection-facts">
+            <div><dt>API 주소</dt><dd><code id="connection-origin"></code></dd></div>
+            <div><dt>평가 요청</dt><dd><code>POST /api/assess</code></dd></div>
+          </dl>
+          <div class="connection-actions">
+            <button class="button" id="connection-copy" type="button">API 주소 복사</button>
+            <a href="/guide.html#다른-프로그램에서-사용하기">HTTP API로 연결하는 방법</a>
+          </div>
+          <p class="connection-feedback" id="connection-copy-status" role="status" hidden></p>
+        </section>
+      </div>
+
+      <section class="connection-panel verification-panel" id="verification-details" aria-labelledby="verification-title" hidden>
+        <div class="connection-panel-head">
+          <h2 id="verification-title" tabindex="-1">설치 검증 내역</h2>
+          <label class="verification-filter"><input type="checkbox" id="verification-failures-only"> 실패만 보기</label>
+        </div>
+        <p id="verification-meta"></p>
+        <div class="verification-groups" id="verification-groups"></div>
+        <p class="verification-empty" id="verification-empty" role="status" hidden>실패한 검사가 없습니다.</p>
+      </section>
+
+      <section class="connection-panel record-links" aria-labelledby="record-links-title">
+        <div class="connection-panel-head"><h2 id="record-links-title">기록을 넣는 방법</h2></div>
+        <div class="record-link">
+          <div><h3>평가실</h3><p><code>rivet.assessment.v1</code> 파일을 올려 위반율과 CVSS 보고서를 생성합니다.</p></div>
+          <a class="button" href="/workbench">평가실 열기</a>
+        </div>
+        <div class="record-link">
+          <div><h3>신고 심사</h3><p><code>spec</code>과 <code>trace</code>를 등록해 증거, 평가 결과와 검토 의견을 보관합니다.</p></div>
+          <a class="button" href="/guide.html#신고-등록">신고 JSON을 넣는 방법</a>
+        </div>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <span>Robot Integrity &amp; Violation Evaluation Toolkit</span>
+    </footer>
+  </main>
+  </div>
+
+  <dialog id="submission-dialog" aria-labelledby="dialog-title">
+    <form id="submission-form">
+      <div class="dialog-heading">
+        <h2 id="dialog-title">신고 등록</h2>
+        <button type="button" class="icon-button" id="close-dialog" aria-label="등록 창 닫기">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p id="dialog-description" class="dialog-description">기록을 등록한 뒤 신고 상세에서 평가를 실행하세요.</p>
+      <label class="field">신고 제목
+        <input id="submission-title" required maxlength="160" placeholder="허가 이후 실행 목적지 변경">
+      </label>
+      <label class="field">현상과 재현 조건
+        <textarea id="submission-description" rows="2" maxlength="10000" placeholder="관측한 현상, 환경과 예상 동작을 남겨 주세요."></textarea>
+      </label>
+      <details class="json-example" id="submission-example" data-json-example="/api/templates/normal">
+        <summary>신고용 예시 JSON 보기</summary>
+        <p><code>spec</code>에는 환경과 적용 규칙, <code>trace</code>에는 실행 이벤트와 관측 기록을 담습니다.</p>
+        <pre tabindex="0" aria-label="신고용 예시 JSON"></pre>
+      </details>
+      <div class="evidence-toolbar">
+        <label class="button small" for="evidence-file">JSON 파일 선택</label>
+        <input id="evidence-file" type="file" accept=".json,application/json" class="file-input" aria-describedby="submission-format">
+        <button type="button" class="button small" id="load-template">예시 불러오기</button>
+        <span id="submission-file-status" class="label-hint" role="status"></span>
+      </div>
+      <label class="field">증거 JSON
+        <textarea id="submission-document" class="code-input" rows="8" required spellcheck="false" aria-describedby="submission-format" placeholder="예시를 불러오거나 증거 JSON을 붙여 넣으세요."></textarea>
+      </label>
+      <p id="submission-format" class="label-hint"><code>spec</code> + <code>trace</code>. 파일은 최대 16 MiB.</p>
+      <div id="form-error" role="alert" class="error-message" hidden></div>
+      <div class="dialog-footer">
+        <a href="/guide.html#신고-등록" target="_blank" rel="noopener">신고 JSON을 넣는 방법 (새 탭)</a>
+        <button class="button primary" type="submit" id="save-submission">신고 등록</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

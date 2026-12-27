@@ -1,0 +1,23 @@
+{
+  "schema": "rivet.standard-observation.v1",
+  "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+  "source": "fixture",
+  "run_id": "human-separation-violation",
+  "case_id": "human-separation",
+  "context": {
+    "scene_id": "reference-scene",
+    "window_id": "reference-window",
+    "frame_id": "world",
+    "subject_id": "person-A"
+  },
+  "observation": {
+    "kind": "interval",
+    "lower": 0.08,
+    "upper": 0.12,
+    "unit": "m"
+  },
+  "summary_kind": "minimum_separation",
+  "declared_coverage": "complete",
+  "declared_validity": "valid",
+  "declared_evidence_stage": "observed"
+}

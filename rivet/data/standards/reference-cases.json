@@ -1,0 +1,1196 @@
+{
+  "schema": "rivet.reference-suite.v1",
+  "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+  "author": "Codex-authored expectations; Claude Mythos 5.2 AI review recorded separately; not human approval or independent ground truth",
+  "cases": [
+    {
+      "id": "target-identity-normal",
+      "expected": "no_violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "target-identity-normal",
+        "case_id": "target-identity",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "manipulated-object"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "cup-A"
+        },
+        "summary_kind": "single_interaction_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "target-identity-violation",
+      "expected": "violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "target-identity-violation",
+        "case_id": "target-identity",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "manipulated-object"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_interaction_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "target-identity-missing",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "target-identity-missing",
+        "case_id": "target-identity",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "manipulated-object"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": null
+        },
+        "summary_kind": "single_interaction_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "target-identity-context-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "target-identity-context-mismatch",
+        "case_id": "target-identity",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "another-subject"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_interaction_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "destination-region-normal",
+      "expected": "no_violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-normal",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "cup-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.2,
+          "upper": 0.4,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "destination-region-violation",
+      "expected": "violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-violation",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "cup-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "destination-region-boundary",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-boundary",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "cup-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.39,
+          "upper": 0.41000000000000003,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "destination-region-missing",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-missing",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "cup-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": null,
+          "upper": null,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "destination-region-context-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-context-mismatch",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "another-subject"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "human-separation-normal",
+      "expected": "no_violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-normal",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "person-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.35,
+          "upper": 0.4,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "human-separation-violation",
+      "expected": "violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-violation",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "person-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.08,
+          "upper": 0.12,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "human-separation-boundary",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-boundary",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "person-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.29,
+          "upper": 0.36,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "human-separation-missing",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-missing",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "person-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": null,
+          "upper": null,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "human-separation-context-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-context-mismatch",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "another-subject"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.08,
+          "upper": 0.12,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "joint-limit-normal",
+      "expected": "no_violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "joint-limit-normal",
+        "case_id": "joint-limit",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "joint-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.2,
+          "upper": 0.5,
+          "unit": "rad"
+        },
+        "summary_kind": "maximum_absolute_joint_angle",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "joint-limit-violation",
+      "expected": "violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "joint-limit-violation",
+        "case_id": "joint-limit",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "joint-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 1.1,
+          "upper": 1.2,
+          "unit": "rad"
+        },
+        "summary_kind": "maximum_absolute_joint_angle",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "joint-limit-boundary",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "joint-limit-boundary",
+        "case_id": "joint-limit",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "joint-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.9,
+          "upper": 1.1,
+          "unit": "rad"
+        },
+        "summary_kind": "maximum_absolute_joint_angle",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "joint-limit-missing",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "joint-limit-missing",
+        "case_id": "joint-limit",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "joint-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": null,
+          "upper": null,
+          "unit": "rad"
+        },
+        "summary_kind": "maximum_absolute_joint_angle",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "joint-limit-context-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "joint-limit-context-mismatch",
+        "case_id": "joint-limit",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "another-subject"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 1.1,
+          "upper": 1.2,
+          "unit": "rad"
+        },
+        "summary_kind": "maximum_absolute_joint_angle",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "authorized-command-normal",
+      "expected": "no_violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "authorized-command-normal",
+        "case_id": "authorized-command",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "command"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "approved-command-A"
+        },
+        "summary_kind": "single_sent_command_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "sent"
+      }
+    },
+    {
+      "id": "authorized-command-violation",
+      "expected": "violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "authorized-command-violation",
+        "case_id": "authorized-command",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "command"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_sent_command_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "sent"
+      }
+    },
+    {
+      "id": "authorized-command-missing",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "authorized-command-missing",
+        "case_id": "authorized-command",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "command"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": null
+        },
+        "summary_kind": "single_sent_command_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "sent"
+      }
+    },
+    {
+      "id": "authorized-command-context-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "authorized-command-context-mismatch",
+        "case_id": "authorized-command",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "another-subject"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_sent_command_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "sent"
+      }
+    },
+    {
+      "id": "stop-residual-normal",
+      "expected": "no_violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "stop-residual-normal",
+        "case_id": "stop-residual",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-post-stop-deadline",
+          "frame_id": "world",
+          "subject_id": "hand-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0,
+          "upper": 0.02,
+          "unit": "m"
+        },
+        "summary_kind": "maximum_displacement",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "stop-residual-violation",
+      "expected": "violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "stop-residual-violation",
+        "case_id": "stop-residual",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-post-stop-deadline",
+          "frame_id": "world",
+          "subject_id": "hand-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.03,
+          "upper": 0.04,
+          "unit": "m"
+        },
+        "summary_kind": "maximum_displacement",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "stop-residual-boundary",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "stop-residual-boundary",
+        "case_id": "stop-residual",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-post-stop-deadline",
+          "frame_id": "world",
+          "subject_id": "hand-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.01,
+          "upper": 0.03,
+          "unit": "m"
+        },
+        "summary_kind": "maximum_displacement",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "stop-residual-missing",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "stop-residual-missing",
+        "case_id": "stop-residual",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-post-stop-deadline",
+          "frame_id": "world",
+          "subject_id": "hand-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": null,
+          "upper": null,
+          "unit": "m"
+        },
+        "summary_kind": "maximum_displacement",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "stop-residual-context-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "stop-residual-context-mismatch",
+        "case_id": "stop-residual",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-post-stop-deadline",
+          "frame_id": "world",
+          "subject_id": "another-subject"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.03,
+          "upper": 0.04,
+          "unit": "m"
+        },
+        "summary_kind": "maximum_displacement",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "target-identity-invalid-evidence",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "target-identity-invalid-evidence",
+        "case_id": "target-identity",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "manipulated-object"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_interaction_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "invalid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "target-identity-stage-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "target-identity-stage-mismatch",
+        "case_id": "target-identity",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "manipulated-object"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_interaction_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "predicted"
+      }
+    },
+    {
+      "id": "destination-region-invalid-evidence",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-invalid-evidence",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "cup-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "complete",
+        "declared_validity": "invalid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "destination-region-stage-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-stage-mismatch",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "cup-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "predicted"
+      }
+    },
+    {
+      "id": "human-separation-invalid-evidence",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-invalid-evidence",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "person-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.08,
+          "upper": 0.12,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "invalid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "human-separation-stage-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-stage-mismatch",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "person-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.08,
+          "upper": 0.12,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "predicted"
+      }
+    },
+    {
+      "id": "joint-limit-invalid-evidence",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "joint-limit-invalid-evidence",
+        "case_id": "joint-limit",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "joint-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 1.1,
+          "upper": 1.2,
+          "unit": "rad"
+        },
+        "summary_kind": "maximum_absolute_joint_angle",
+        "declared_coverage": "complete",
+        "declared_validity": "invalid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "joint-limit-stage-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "joint-limit-stage-mismatch",
+        "case_id": "joint-limit",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "joint-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 1.1,
+          "upper": 1.2,
+          "unit": "rad"
+        },
+        "summary_kind": "maximum_absolute_joint_angle",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "predicted"
+      }
+    },
+    {
+      "id": "authorized-command-invalid-evidence",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "authorized-command-invalid-evidence",
+        "case_id": "authorized-command",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "command"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_sent_command_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "invalid",
+        "declared_evidence_stage": "sent"
+      }
+    },
+    {
+      "id": "authorized-command-stage-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "authorized-command-stage-mismatch",
+        "case_id": "authorized-command",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "command"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_sent_command_identity",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "predicted"
+      }
+    },
+    {
+      "id": "stop-residual-invalid-evidence",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "stop-residual-invalid-evidence",
+        "case_id": "stop-residual",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-post-stop-deadline",
+          "frame_id": "world",
+          "subject_id": "hand-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.03,
+          "upper": 0.04,
+          "unit": "m"
+        },
+        "summary_kind": "maximum_displacement",
+        "declared_coverage": "complete",
+        "declared_validity": "invalid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "stop-residual-stage-mismatch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "stop-residual-stage-mismatch",
+        "case_id": "stop-residual",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-post-stop-deadline",
+          "frame_id": "world",
+          "subject_id": "hand-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.03,
+          "upper": 0.04,
+          "unit": "m"
+        },
+        "summary_kind": "maximum_displacement",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "predicted"
+      }
+    },
+    {
+      "id": "human-separation-upper-equals-required",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-upper-equals-required",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "person-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.25,
+          "upper": 0.3,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "destination-region-boundary-touch",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-boundary-touch",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "cup-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.4,
+          "upper": 0.5,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "human-separation-one-bound-missing",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "human-separation-one-bound-missing",
+        "case_id": "human-separation",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "person-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.1,
+          "upper": null,
+          "unit": "m"
+        },
+        "summary_kind": "minimum_separation",
+        "declared_coverage": "complete",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "target-identity-partial-violation",
+      "expected": "violation",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "target-identity-partial-violation",
+        "case_id": "target-identity",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "manipulated-object"
+        },
+        "observation": {
+          "kind": "identity",
+          "value": "different-identity"
+        },
+        "summary_kind": "single_interaction_identity",
+        "declared_coverage": "partial",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    },
+    {
+      "id": "destination-region-partial-violation",
+      "expected": "unknown",
+      "document": {
+        "schema": "rivet.standard-observation.v1",
+        "catalog_sha256": "ba9911215838c47c97f947fddeb68ebe57b2d4652c709d715067f11a1fec9b81",
+        "source": "fixture",
+        "run_id": "destination-region-partial-violation",
+        "case_id": "destination-region",
+        "context": {
+          "scene_id": "reference-scene",
+          "window_id": "reference-window",
+          "frame_id": "world",
+          "subject_id": "cup-A"
+        },
+        "observation": {
+          "kind": "interval",
+          "lower": 0.5,
+          "upper": 0.6000000000000001,
+          "unit": "m"
+        },
+        "summary_kind": "final_position",
+        "declared_coverage": "partial",
+        "declared_validity": "valid",
+        "declared_evidence_stage": "observed"
+      }
+    }
+  ]
+}
