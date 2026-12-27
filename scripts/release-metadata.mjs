@@ -23,7 +23,7 @@ const badgeRow = badges.map(([href, alt, path]) =>
   path.replaceAll('&', '&amp;') + '" alt="' + alt + '"></a>').join('\n');
 for (const name of ['README.md', 'README.ko.md']) {
   const text = read(name);
-  const row = /(<h1[^>]*>RIVET<\/h1>\s*<p align="center">\n)[\s\S]*?(\n<\/p>)/;
+  const row = /(<h1[^>]*>(?:RIVET|<img [^>]*alt="RIVET[^"]*"[^>]*>)<\/h1>\s*<p align="center">\n)[\s\S]*?(\n<\/p>)/;
   assert.ok(row.test(text), 'Missing badge row in ' + name);
   const updated = text.replace(row, '$1' + badgeRow + '$2');
   if (check) assert.ok(updated === text, 'Run node scripts/release-metadata.mjs to refresh ' + name);

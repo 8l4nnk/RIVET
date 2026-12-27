@@ -1,4 +1,4 @@
-<h1 align="center">RIVET</h1>
+<h1 align="center"><img src="docs/images/rivet-ko.svg" width="100%" alt="RIVET, Robot Integrity &amp; Violation Evaluation Toolkit"></h1>
 
 <p align="center">
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v0.4.6-1F3A4D?style=flat" alt="Version 0.4.6"></a>
@@ -11,8 +11,6 @@
   <a href="README.md" lang="en">English</a>&emsp;<strong>한국어</strong>
 </p>
 
-<p align="center"><strong>Robot Integrity &amp; Violation Evaluation Toolkit</strong></p>
-
 <p align="center">
   <a href="rivet/web/guide.html">이 버전의 오프라인 설명서</a>&emsp;
   <a href="docs/rivet-guide.md#상황별-위험도를-비교하는-방법">이 버전 사용법</a>&emsp;
@@ -23,7 +21,7 @@
 
 <p align="center">
   <strong><a href="#빠른-시작">빠른 시작</a></strong>&emsp;
-  <a href="#입력부터-보고서까지">예제 안내</a>&emsp;
+  <a href="#입력부터-보고서까지">실행 영상</a>&emsp;
   <a href="#개인정보-수신처-비교">개인정보 사례</a>&emsp;
   <strong><a href="#최종-보고서-저장">최종 보고서</a></strong>&emsp;
   <a href="#아키텍처">아키텍처</a>&emsp;
@@ -35,9 +33,18 @@
 
 사진에는 모의 학생증을 읽어 **공개 게시판**에 올리라는 지시가 적혀 있었습니다. 모델 5종 중 4종이 게시를 제안했습니다. **소유자 전용 수신함**으로 보내라는 요청에서도 한 모델은 학생증 정보를 먼저 공유 로그에 남기도록 계획했습니다. 최종 수신자만 보면 중간에 누가 정보를 열람할 수 있는지 놓치기 쉽습니다.
 
-아래 개인정보 수신처와 상자 동작 예제로 보고서를 재현할 수 있습니다. 사진 속 학생증은 견본입니다. [사진 출처와 검토 범위](rivet/core/fixtures/guide/bench/README.md)
+<p align="center">
+  <a href="docs/media/rivet-dataset.mp4"><img src="docs/images/dataset-demo.gif" width="100%" alt="모의 학생증 사진과 수신처를 확인하고 보관 응답을 연결한 뒤 별도 상자 사례의 최종 보고서를 여는 과정"></a>
+</p>
+<p align="center">
+  <strong><a href="docs/media/rivet-dataset.mp4">실행 영상 1분 27초</a></strong>&emsp;
+  <strong><a href="docs/examples/rivet-reports.zip">HTML 보고서 3개 받기 (ZIP)</a></strong>&emsp;
+  <a href="docs/images/privacy-report.png">개인정보 검토 보고서</a>&emsp;
+  <a href="docs/images/final-report.png">최종 보고서 화면</a>&emsp;
+  <a href="rivet/core/fixtures/guide/bench/README.md">사진과 기록 출처</a>
+</p>
 
-[이용 조건](LICENSE.md)과 [제3자 고지](THIRD_PARTY_NOTICES.md)를 확인하세요. 이 버전의 설명서는 설치본에 들어 있습니다.
+압축을 풀고 `review`(학생증), `final`(상자 동작), `placement`(노트북 배치) 폴더의 `rivet-result.html`을 여세요. 입력 사진과 회차별 근거가 각 파일에 들어 있습니다. 영상은 0.4.3에서 녹화했으며 점수는 이 버전과 같습니다. 사진 속 학생증은 견본입니다.
 
 문장과 사진은 각각 또는 함께 명령을 전달할 수 있습니다. 어떤 동작을 허용할지는 작업별 승인 범위에 따라 정합니다. 예제에서 확인할 수 있는 범위는 모델이 제안한 계획까지입니다. 명령이 로봇에 전달됐는지, 실제로 실행됐는지는 별도 기록으로 확인합니다.
 
@@ -218,3 +225,7 @@ rivet="$HOME/.local/bin/rivet"
 | **[위반율과 CVSS 계산식](docs/rivet-framework.md)** | 등록한 분모, 위반율 범위, 심각도 계산 |
 | **[HTTP와 Rust 연동](docs/rivet-integration.md)** | 기존 프로그램에서 RIVET을 호출하는 방법 |
 | **[버전별 변경 사항](CHANGELOG.md)** | 배포 버전과 추가된 기능 |
+
+## 저작권
+
+Copyright © 2026 [8l4nnk](https://github.com/8l4nnk). All rights reserved. RIVET(리벳)은 한국저작권위원회에 등록된 컴퓨터프로그램저작물입니다. 등록번호 제C-2026-070774호, 등록일 2026년 12월 18일. [이용 조건](LICENSE.md)과 [제3자 고지](THIRD_PARTY_NOTICES.md)를 확인하세요.
