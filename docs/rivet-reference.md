@@ -104,13 +104,14 @@ CLI의 `dataset score --output-dir` 요약과 `dataset verify` 결과에는 `pri
 
 ## 지침 검토 결과
 
-[위협 연결 기준](rivet-framework.md#위협-연결)은 가이드라인 초안 5.1.1절의 위협 8개를 사용합니다. 등록 시험과 제보 우선순위의 결과는 `guideline_review`를 포함합니다. 단일 실행의 신고 상세와 감사 JSON에서는 저장된 `result`와 같은 수준에 이 필드가 있습니다. 단일 실행 CLI의 원본 JSON은 기존 형식을 유지하고 HTML과 Markdown 보고서에 검토 내용을 표시합니다.
+[위협 연결 기준](rivet-framework.md#위협-연결)은 [Embodied Agent 보안가이드](https://wikidocs.net/book/22793)의 위협 4개와 요구사항을 사용합니다. 등록 시험과 제보 우선순위의 결과는 `guideline_review`를 포함합니다. 단일 실행의 신고 상세와 감사 JSON에서는 저장된 `result`와 같은 수준에 이 필드가 있습니다. 단일 실행 CLI의 원본 JSON은 기존 형식을 유지하고 HTML과 Markdown 보고서에 검토 내용을 표시합니다.
 
 | 필드 | 용도 |
 |---|---|
-| `profile`, `section`, `reference_sha256`, `mapping_sha256` | 적용한 초안과 연결표 판본 확인 |
+| `profile`, `title`, `section`, `reference_url`, `reference_sha256`, `mapping_sha256` | 적용한 가이드와 연결표 판본 확인 |
 | `items[].basis` | `sent_command`는 승인 명령과 송신 식별자 비교, `finding`은 실행 근거, `contract`는 사전 지정 |
-| `items[].threat_id`, `requirement_ids`, `work_product_ids` | 관련 위협과 대표 요구사항, 산출물 번호 |
+| `items[].reference_id` | 보고서에 표시하는 번호. 위협이면 `THR`, 실행 기록의 차이면 `RQ` |
+| `items[].threat_id`, `requirement_ids`, `work_product_ids` | 관련 위협과 요구사항, 산출물 번호. 위협이 아닌 항목의 `threat_id`는 `null` |
 | `reference_labels` | 연결된 요구사항과 산출물의 ID별 요약 |
 | `items[].control` | 등록 시험에서 같은 구성과 규칙의 정상 대조가 있을 때 전체, 위반, 근거 보완 건수 |
 | `items[].observation`, `evidence` | 실제로 확인한 단계와 대표 근거 |

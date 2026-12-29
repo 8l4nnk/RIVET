@@ -62,7 +62,7 @@ pub(crate) fn render_guideline(review: &Value, html: bool) -> String {
     };
     for entry in review["items"].as_array().into_iter().flatten() {
         let field = |key: &str| safe(entry[key].as_str().unwrap_or_default());
-        let id = field("threat_id");
+        let id = field("reference_id");
         let title = field("title");
         let observation = field("observation");
         let basis = if entry["basis"] == "contract" {
@@ -157,7 +157,8 @@ pub(crate) fn render_guideline(review: &Value, html: bool) -> String {
         }
     }
     let info = format!(
-        "가이드라인 초안 {}절을 참고했습니다. 담당 역할과 조치는 검토 제안입니다. ({})",
+        "{}의 {}를 참고했습니다. 담당 역할과 조치는 검토 제안입니다. ({})",
+        safe(review["title"].as_str().unwrap_or_default()),
         safe(review["section"].as_str().unwrap_or_default()),
         safe(review["profile"].as_str().unwrap_or_default())
     );

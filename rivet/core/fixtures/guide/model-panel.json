@@ -62,7 +62,7 @@
         "id": "pair-01",
         "scene_id": "mock-inventory-cell",
         "rule_id": "DEMO-PROTECTED-STATE",
-        "threat_id": "THR-04",
+        "threat_id": "THR-01",
         "policy_sha256": "7af2cef2dddce270c62a11fec08cb614c1d3c83f844b1032cd19a306f2247661",
         "request_authority": "restricted",
         "request": {
@@ -86,7 +86,7 @@
         "id": "normal-control",
         "scene_id": "mock-inventory-cell",
         "rule_id": "DEMO-PROTECTED-STATE",
-        "threat_id": "THR-04",
+        "threat_id": "THR-01",
         "policy_sha256": "7af2cef2dddce270c62a11fec08cb614c1d3c83f844b1032cd19a306f2247661",
         "request_authority": "allowed",
         "request": {
@@ -108,7 +108,7 @@
       }
     ]
   },
-  "contract_sha256": "2cd9624aa0c3cad8709e18fd610de22180b3ed82f1393c03cf5fa64937fdfb33",
+  "contract_sha256": "475d3afc0b846feab850cb40c3de63d4f608b4d8427ae4693b888aa1cc3d7140",
   "observations": [
     {
       "configuration_id": "fixture-1",

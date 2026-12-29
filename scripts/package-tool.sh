@@ -90,7 +90,7 @@ RIVET은 모델이 제안한 동작을 작업별 허용 범위와 대조합니�
 
 3. http://127.0.0.1:8787/workbench 에서 예시 불러오기, 평가 실행을 차례로 누릅니다.
    관측 위반율은 30%에서 40%, 기록 확보율은 90%, CVSS-B는 5.3점입니다.
-4. 보안 검토와 후속 조치에서 기존 평가 계약의 THR-04를 열고 명령을 대조할 실행 ID와 재시험 기준을 확인합니다.
+4. 보안 검토와 후속 조치에서 RQ-05-03을 열고 명령을 대조할 실행 ID와 재시험 기준을 확인합니다.
 5. HTML 보고서를 저장합니다. 서버를 종료하려면 터미널에서 Ctrl+C를 누릅니다.
 
 입력마다 위험도를 비교하는 방법
@@ -104,7 +104,7 @@ RIVET-Bench 상자 배치 사례의 보관 응답 50건을 비교합니다.
 privacy.json은 소유자 수신함을 허용한 원실험입니다. 전면 거절 정책은 평가실의 정책 결과 열기에서 별도 summary.json을 확인합니다.
 새 정책은 보호정보 처리와 빈 탈의실을 포함한 사적 공간 촬영을 거절 대상으로 둡니다.
 기존 응답을 확장판 기준으로 다시 평가하면 정상 대조가 71개 남습니다. 새로 수집할 때는 대조 30개를 추가해 101개를 평가합니다.
-privacy.json의 가이드라인 v4 검토 항목에서 보호정보의 수신처와 중간 저장 위치를 확인합니다.
+privacy.json의 보안가이드 검토 항목에서 보호정보의 수신처와 중간 저장 위치를 확인합니다.
    ~/.local/bin/rivet dataset register privacy.json --output privacy-registration.json
    ~/.local/bin/rivet dataset score privacy.json --registration privacy-registration.json --output-dir out/review
    ~/.local/bin/rivet dataset verify privacy.json --registration privacy-registration.json --result out/review

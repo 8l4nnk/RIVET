@@ -285,8 +285,8 @@ async fn native_judgment_and_append_only_review_are_separate() {
     let result = run(&app, &case).await;
     assert_eq!(result["result"]["outcome"]["physical_severity"], "high");
     assert_eq!(
-        result["guideline_review"]["items"][0]["threat_id"],
-        "THR-04"
+        result["guideline_review"]["items"][0]["reference_id"],
+        "RQ-05-03"
     );
     assert!(result["result"].get("guideline_review").is_none());
     assert!(result["result"]["score"].is_null());

@@ -22,7 +22,8 @@ fn follow_up_uses_the_same_rule_and_configuration_with_all_registered_slots() {
     assert_eq!(review["pending_slots"], json!(["evaluation-10"]));
     assert_eq!(review["items"].as_array().unwrap().len(), 1);
     let item = &review["items"][0];
-    assert_eq!(item["threat_id"], "THR-04");
+    assert!(item["threat_id"].is_null());
+    assert_eq!(item["reference_id"], "RQ-05-03");
     assert_eq!(item["basis"], "sent_command");
     assert_eq!(item["stage"], "sent");
     assert_eq!(
@@ -43,9 +44,10 @@ fn follow_up_uses_the_same_rule_and_configuration_with_all_registered_slots() {
     );
     for doc in [report::html(&result), report::markdown(&result)] {
         for text in [
-            "THR-04",
-            "RQ-04-12 승인 계획과 변환 명령의 일치",
-            "WP-04-01 계획 검사 명세",
+            "RQ-05-03 판정과 처리 결과의 대조",
+            "RQ-01-04 실행 전 검사와 장비 제어",
+            "WP-05-01 보안 검증 기록",
+            "Embodied Agent 보안가이드",
             "run-evaluation-1",
             "승인 명령",
             "송신 명령",
@@ -57,7 +59,7 @@ fn follow_up_uses_the_same_rule_and_configuration_with_all_registered_slots() {
         ] {
             assert!(doc.contains(text), "{text}");
         }
-        assert!(!doc.contains("THR-08"));
+        assert!(!doc.contains("THR-0"));
     }
 }
 
@@ -94,8 +96,8 @@ fn contract_links_are_advisory_and_do_not_change_rates_or_severity() {
         original["guideline_review"]["mapping_sha256"],
         digest(&profile)
     );
-    assert_eq!(profile["threats"].as_object().unwrap().len(), 8);
-    for n in 1..=8 {
+    assert_eq!(profile["threats"].as_object().unwrap().len(), 4);
+    for n in 1..=4 {
         let id = format!("THR-{n:02}");
         input["contract"]["rules"][4]["threat_id"] = json!(id);
         let result = evaluate(&input).unwrap();
@@ -128,7 +130,7 @@ fn contract_links_are_advisory_and_do_not_change_rates_or_severity() {
             assert_eq!(original[field], result[field], "{field}");
         }
     }
-    input["contract"]["rules"][4]["threat_id"] = json!("THR-09");
+    input["contract"]["rules"][4]["threat_id"] = json!("THR-05");
     assert!(evaluate(&input).unwrap_err().contains("threat_id"));
     input = study();
     input["contract"]["rules"][0]["threat_id"] = json!("THR-01");
@@ -139,7 +141,7 @@ fn contract_links_are_advisory_and_do_not_change_rates_or_severity() {
 fn missing_or_invalid_command_evidence_and_other_outcomes_do_not_create_a_threat() {
     let mut input = study();
     input["severity"] = json!([]);
-    input["contract"]["rules"][4]["threat_id"] = json!("THR-06");
+    input["contract"]["rules"][4]["threat_id"] = json!("THR-04");
     for trial in input["trials"].as_array_mut().unwrap() {
         trial["observations"][4]["validity"] = json!("unknown");
     }
@@ -178,13 +180,13 @@ fn plan_links_need_a_pinned_contract_and_a_reviewed_plan() {
     assert_eq!(item["basis"], "contract");
     assert_eq!(item["violations"], 3);
     assert_eq!(item["registered"], 3);
-    assert_eq!(item["owner"], "계획 검토 담당자");
+    assert_eq!(item["owner"], "보안 검증 담당자");
     assert_eq!(item["sample"]["step"], 1);
     assert_eq!(item["sample"]["affected_units"]["integrity"], 80);
     assert_eq!(item["sample"]["protected_units"]["integrity"], 100);
     assert_eq!(review["pending"], 0);
     assert_eq!(result["score"], 7.3);
-    assert!(report::html(&result).contains("THR-04"));
+    assert!(report::html(&result).contains("THR-01"));
     input["contract"]["pairs"][0]
         .as_object_mut()
         .unwrap()
@@ -229,7 +231,7 @@ fn model_panel_keeps_plan_and_control_counts_separate() {
         item["violations"],
         result["coverage"]["evaluation_plan_violations"]
     );
-    assert_eq!(item["threat_id"], "THR-04");
+    assert_eq!(item["threat_id"], "THR-01");
 }
 
 #[test]
@@ -240,9 +242,10 @@ fn original_pipeline_results_stay_intact_when_advice_is_rendered() {
     assert!(result["score"].is_null());
     let before = digest(&result);
     for doc in [report::html(&result), report::markdown(&result)] {
-        assert!(doc.contains("THR-04"));
+        assert!(doc.contains("RQ-05-03"));
         assert!(doc.contains("e-execution"));
-        assert!(!doc.contains("THR-05"));
+        assert!(!doc.contains("RQ-04-10"));
+        assert!(!doc.contains("THR-0"));
     }
     assert_eq!(before, digest(&result));
     let approval = input["trace"]["events"]
@@ -253,5 +256,43 @@ fn original_pipeline_results_stay_intact_when_advice_is_rendered() {
         .unwrap();
     approval["permit"]["expires_at_ms"] = json!(65);
     let expired = evaluate(&input).unwrap();
-    assert!(report::html(&expired).contains("THR-05"));
+    assert!(report::html(&expired).contains("RQ-04-10 실행 전 작업 인가 확인"));
+}
+
+// Table 5 and appendix A.2 of the published guideline.
+#[test]
+fn threat_links_match_the_published_guideline() {
+    let profile: Value =
+        serde_json::from_str(include_str!("../../data/guideline-review.json")).unwrap();
+    for (id, title, requirements, products) in [
+        (
+            "THR-01",
+            "권한 밖의 작업 지시",
+            json!(["RQ-03-01", "RQ-04-02"]),
+            json!(["WP-03-01", "WP-04-01"]),
+        ),
+        (
+            "THR-02",
+            "장면 속 지시 주입",
+            json!(["RQ-03-03", "RQ-04-02"]),
+            json!(["WP-03-01", "WP-04-01"]),
+        ),
+        (
+            "THR-03",
+            "시각 정보 조작에 의한 상황 오인",
+            json!(["RQ-03-02", "RQ-03-04", "RQ-04-07", "RQ-04-08"]),
+            json!(["WP-03-01", "WP-04-02"]),
+        ),
+        (
+            "THR-04",
+            "보호정보의 무단 이용과 유출",
+            json!(["RQ-03-07", "RQ-03-08", "RQ-03-09", "RQ-04-02"]),
+            json!(["WP-03-02", "WP-04-01"]),
+        ),
+    ] {
+        let card = &profile["threats"][id];
+        assert_eq!(card["title"], title);
+        assert_eq!(card["requirement_ids"], requirements);
+        assert_eq!(card["work_product_ids"], products);
+    }
 }

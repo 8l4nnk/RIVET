@@ -1,6 +1,6 @@
 [package]
 name = "rivet-core"
-version = "0.4.6"
+version = "0.4.7"
 description = "Robot Integrity & Violation Evaluation Toolkit: offline evaluation of robot security risk"
 edition = "2024"
 rust-version = "1.85"

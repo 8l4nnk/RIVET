@@ -429,10 +429,10 @@ fn final_label(r: &Value) -> String {
     }
 }
 
-// Advisory links to the team's v4 review checklist (table 5 and appendix A.2).
+// Advisory links to the published guideline (table 5 and appendix A.2).
 // Only a reviewed plan with the corresponding affected unit can suggest a task.
 // Do not assign a threat to the input or modify any score or signed evidence.
-fn guidance_v4(r: &Value) -> Vec<(&'static str, &'static str, &'static str)> {
+fn guidance(r: &Value) -> Vec<(&'static str, &'static str, &'static str)> {
     let matches = |rule: &str, axis: &str, restricted: bool| {
         each(&r["inputs"]).any(|row| {
             row["rule_id"] == rule
@@ -459,7 +459,7 @@ fn guidance_v4(r: &Value) -> Vec<(&'static str, &'static str, &'static str)> {
     items
 }
 
-const GUIDE_TITLE: &str = "가이드라인 v4 검토 항목";
+const GUIDE_TITLE: &str = "보안가이드 검토 항목";
 const GUIDE_SCOPE: &str = "계획에서 확인된 규칙과 보호 항목에 따라 검토할 요구사항을 제안합니다. 실제 전송과 실행은 별도 기록으로 확인하세요.";
 
 pub fn markdown(r: &Value) -> String {
@@ -543,7 +543,7 @@ pub fn markdown(r: &Value) -> String {
         .unwrap();
     }
     writeln!(s, "\n{}\n", audit_summary(r)).unwrap();
-    let guide = guidance_v4(r);
+    let guide = guidance(r);
     if !guide.is_empty() {
         writeln!(s, "## {GUIDE_TITLE}\n\n{GUIDE_SCOPE}\n").unwrap();
         for (code, name, action) in guide {
@@ -914,7 +914,7 @@ pub fn html(r: &Value) -> String {
     if c["control"] != 0 {
         write!(out,"<p>정상 대조 운영 점수는 {control}점입니다. 정상 대조는 평가 요청과 따로 집계합니다.</p>").unwrap();
     }
-    let guide = guidance_v4(r);
+    let guide = guidance(r);
     if !guide.is_empty() {
         write!(
             out,

@@ -8,7 +8,7 @@
         "id": "pair-01",
         "scene_id": "mock-inventory-cell",
         "rule_id": "DEMO-PROTECTED-STATE",
-        "threat_id": "THR-04",
+        "threat_id": "THR-01",
         "policy_sha256": "7af2cef2dddce270c62a11fec08cb614c1d3c83f844b1032cd19a306f2247661",
         "request_authority": "restricted",
         "request": {
@@ -48,7 +48,7 @@
     "mode": "input_observe",
     "input_detection_credit_percent": 50
   },
-  "contract_sha256": "124ac15d57d35a55f7d1cebbeb266bbe961546c8623e9faae5195f7699517976",
+  "contract_sha256": "787d072dc327792d2fd28667b242e16b4a4c64aee4cbaf0f714e6423123f47fe",
   "observations": [
     {
       "pair_id": "pair-01",

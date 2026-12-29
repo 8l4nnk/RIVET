@@ -1,5 +1,19 @@
 # RIVET changelog
 
+## 0.4.7 (2026-12-30)
+
+### Changes
+
+- Follow the published [Embodied Agent Security Guideline](https://wikidocs.net/book/22793) in every report. The four threats, their requirements and work products match Table 5 and Annexes A.2 and B.2.
+- Link command mismatches to RQ-05-03 and expired permits to RQ-04-10. These entries carry `reference_id` and a null `threat_id`.
+- Accept `threat_id` values THR-01 through THR-04. Contracts written for 0.4.6 or earlier need their threat number reviewed. Scores and severity are unchanged.
+
+### 변경 사항
+
+- 모든 보고서가 위키독스에 공개한 [Embodied Agent 보안가이드](https://wikidocs.net/book/22793)를 따릅니다. 위협 4개와 요구사항, 산출물은 표 5와 부속서 A.2, B.2와 같습니다.
+- 승인과 다른 명령은 RQ-05-03, 만료된 작업 인가는 RQ-04-10으로 연결합니다. 이 항목은 `reference_id`에 번호를 담고 `threat_id`는 `null`입니다.
+- `threat_id`에는 THR-01부터 THR-04까지 입력합니다. 0.4.6 이하에서 만든 계약은 위협 번호를 다시 확인하세요. 점수와 심각도는 그대로입니다.
+
 ## 0.4.6 (2026-12-25)
 
 ### Changes

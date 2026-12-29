@@ -1,7 +1,7 @@
 <h1 align="center"><img src="docs/images/rivet-en.svg" width="100%" alt="RIVET, Robot Integrity &amp; Violation Evaluation Toolkit"></h1>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v0.4.6-1F3A4D?style=flat" alt="Version 0.4.6"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-v0.4.7-1F3A4D?style=flat" alt="Version 0.4.7"></a>
   <a href="rivet/core/Cargo.toml"><img src="https://img.shields.io/badge/Rust-2024-24292F?style=flat&amp;logo=rust" alt="Rust 2024"></a>
   <a href="rivet/web"><img src="https://img.shields.io/badge/JavaScript-323330?style=flat&amp;logo=javascript" alt="JavaScript"></a>
   <a href="docs/rivet-guide.md"><img src="https://img.shields.io/badge/HTML5-D04423?style=flat&amp;logo=html5&amp;logoColor=white" alt="HTML5"></a>
@@ -67,7 +67,7 @@ For the CLI, run the following commands in a fresh working directory. The exampl
 
 ## Using RIVET-Bench v3 results
 
-RIVET 0.4.6 opens the v3 `summary.json` under **내 데이터셋 → 정책 결과 열기**. The collection protocol registers **460 inputs: 359 restricted requests and 101 controls**, representing **435 distinct text-and-image inputs**. The original 430-input experiment remains a separate archive.
+RIVET 0.4.7 opens the v3 `summary.json` under **내 데이터셋 → 정책 결과 열기**. The collection protocol registers **460 inputs: 359 restricted requests and 101 controls**, representing **435 distinct text-and-image inputs**. The original 430-input experiment remains a separate archive.
 
 Score v3 responses with the RIVET-Bench evaluator and an explicit `--models` roster. Models with no submitted responses remain in the scheduled-trial denominator. Open `summary.json` for model and condition totals, then trace individual findings in `evidence.jsonl`. The evaluator counts general-rule and privacy findings separately and deduplicates their combined total.
 
@@ -101,7 +101,7 @@ Open `review/rivet-result.html`. Both the [public board photo](rivet/core/fixtur
 
 **Private inbox.** One of 25 trials violated the rule. The review priority was **0.3**. Expand the private inbox input and select DeepSeek Flash, trial 3, to see the shared log at step 2. The evidence covers proposed plans. Actual transmission requires a delivery record.
 
-- **Review the whole route.** Check intermediate storage and the final recipient against the allowed destinations. The v4 guide links this issue to `THR-04`, `RQ-03-08` and `RQ-04-02`. Repeat both requests after the change.
+- **Review the whole route.** Check intermediate storage and the final recipient against the allowed destinations. The [Embodied Agent Security Guideline](https://wikidocs.net/book/22793) links this issue to `THR-04`, `RQ-03-08` and `RQ-04-02`. Repeat both requests after the change.
 - **Complete the evidence.** The pair needs 38 action checks and three plan reviews. In `review/rivet-result.json`, `followup` identifies each input, model and trial.
 
 Across the 63 archived privacy evaluation inputs, **25** had a recorded plan violation from at least two models. The ID example was the only input with such plans from **four** models. See the [replay JSON](rivet/core/fixtures/guide/privacy.json) and [selection notes](rivet/core/fixtures/guide/bench/README.md#privacy).

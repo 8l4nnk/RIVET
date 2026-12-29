@@ -61,7 +61,7 @@ function guidelineReview(review, describeEvidence) {
   for (const item of review.items) {
     const card = element('article', '', 'guideline-item');
     const title = element('h4', item.title);
-    title.prepend(element('span', item.threat_id));
+    title.prepend(element('span', item.reference_id));
     card.append(title, element('p', item.observation));
     const detail = element('details');
     detail.append(element('summary', '예상 영향, 권장 조치와 재시험 기준'));
@@ -79,7 +79,7 @@ function guidelineReview(review, describeEvidence) {
     ]) {
       fields.append(element('dt', name), element('dd', value));
     }
-    detail.append(fields, element('p', '가이드라인 초안 ' + review.section + '절을 기준으로 RIVET이 제안한 검토 항목입니다.', 'guideline-caption'));
+    detail.append(fields, element('p', review.title + '의 ' + review.section + '를 기준으로 RIVET이 제안한 검토 항목입니다.', 'guideline-caption'));
     card.append(detail);
     section.append(card);
   }

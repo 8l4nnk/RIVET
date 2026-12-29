@@ -84,12 +84,13 @@ assert.equal(assessment.source,'fixture');
 const guidance=assessment.guideline_review;
 assert.equal(guidance.status,'advisory');
 assert.deepEqual(guidance.pending_slots,['evaluation-10']);
-assert.equal(guidance.items[0].threat_id,'THR-04');
+assert.equal(guidance.items[0].threat_id,null);
+assert.equal(guidance.items[0].reference_id,'RQ-05-03');
 assert.equal(guidance.items[0].control.violations,0);
 assert.equal(guidance.items[0].violations,3);
 for (const ext of ['html','md']) {
   const report=fs.readFileSync(path.join(reportDir,'rivet-result.'+ext),'utf8');
-  for (const text of ['THR-04','RQ-04-12','WP-04-01','재시험 기준','run-evaluation-1']) assert.ok(report.includes(text),text);
+  for (const text of ['RQ-05-03','RQ-01-04','WP-05-01','재시험 기준','run-evaluation-1']) assert.ok(report.includes(text),text);
 }
 const rates=assessment.rates.find(r=>r.stage==='observed'&&r.condition==='evaluation').rates;
 assert.deepEqual([rates.lower_percent,rates.upper_percent,rates.coverage_percent],[30,40,90]);
@@ -224,7 +225,7 @@ for (const [name, priority, final, verified, hits, guide] of [
   }
   for (const ext of ['md','html']) {
     const report=fs.readFileSync(path.join(dest,'rivet-result.'+ext),'utf8');
-    for (const item of [...guide,'RQ-04-02','WP-04-01','가이드라인 v4']) assert.ok(report.includes(item),item);
+    for (const item of [...guide,'RQ-04-02','WP-04-01','보안가이드 검토 항목']) assert.ok(report.includes(item),item);
     if (ext==='html') {
       assert.equal(report.match(/data:image\/jpeg;base64,/g)?.length,inputs.length);
       assert.equal(report.match(/<details class='trace'/g)?.length,slots);
@@ -283,7 +284,7 @@ const report={passed:true,archive,temporary_installation:prefix,
     'existing report preserved','invalid schema exits 2','installed manual matches archive with seven examples',
     'RIVET-Bench paired images with 50 responses, trial ranges and incomplete action evidence',
     'privacy comparison 7.5 and 0.3, strict export declined with 41 pending trials',
-    'box example 7.3 priority and 6.6 final, 25 of 25 verified, v4 follow-up in both reports',
+    'box example 7.3 priority and 6.6 final, 25 of 25 verified, guideline follow-up in both reports',
     'SHA256SUMS verified','single priority 7.3 and five-model weighted panel 2.7 (equal 2.5) from installed examples',
     'normal control rates 24% weighted and 20% equal'],
   scope:'archived examples, synthetic fixtures and arithmetic with offline scoring'};

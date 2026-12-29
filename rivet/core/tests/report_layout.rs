@@ -44,7 +44,7 @@ fn recorded_counts_stay_separate_from_cvss_and_from_other_stages() {
     }
     assert!(page.contains("승인 명령<code>approved-command-A</code>"));
     assert!(page.contains("송신 명령<code>changed-command</code>"));
-    for reference in ["RQ-04-12", "WP-04-01"] {
+    for reference in ["RQ-05-03", "WP-05-01"] {
         assert!(
             page.split("<details class=\"raw\">")
                 .next()
@@ -174,7 +174,7 @@ fn report_links_mapped_and_missing_slots_without_altering_scores() {
     assert!(page.contains("href=\"#task-0\""));
     assert!(page.contains("id=\"task-0\""));
     assert!(page.contains("id=\"review-0\""));
-    assert!(page.contains("THR-04"));
+    assert!(page.contains("THR-01"));
     assert!(
         !page
             .split("<body>")
@@ -273,7 +273,7 @@ fn legacy_panel_reports_keep_the_contract_section_and_escape_labels() {
     assert!(page.contains("&lt;i&gt;id&lt;/i&gt;"));
     assert!(!page.contains("<i>id</i>"));
     assert!(!page.contains("<script>"));
-    assert!(page.contains("THR-04"));
+    assert!(page.contains("THR-01"));
     assert!(!page.contains("href=\"#task-0\""));
     assert!(!page.contains(r#"<aside class="brief">"#));
 }

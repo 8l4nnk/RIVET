@@ -38,7 +38,7 @@ pub(super) fn markdown(out: &mut String, review: &Value) {
     }
     for t in tasks(review) {
         let f = |key: &str| md(text(&t[key]));
-        writeln!(out,"### {} ({})\n\n{}  \n담당은 {}입니다.\n\n- **준비할 자료** {}\n- **재시험** {}\n- **팀 가이드라인 초안** {}\n- **{}** [NIST AI RMF MEASURE {} 및 ISO/IEC 42001:2023 {}]({CROSSWALK}#page={})\n",f("title"),count_text(t),f("action"),f("owner"),f("evidence"),f("retest"),md(&references(t)),f("purpose"),f("nist_measure"),f("iso_guidance"),count(&t["crosswalk_page"])).unwrap();
+        writeln!(out,"### {} ({})\n\n{}  \n담당은 {}입니다.\n\n- **준비할 자료** {}\n- **재시험** {}\n- **보안가이드** {}\n- **{}** [NIST AI RMF MEASURE {} 및 ISO/IEC 42001:2023 {}]({CROSSWALK}#page={})\n",f("title"),count_text(t),f("action"),f("owner"),f("evidence"),f("retest"),md(&references(t)),f("purpose"),f("nist_measure"),f("iso_guidance"),count(&t["crosswalk_page"])).unwrap();
     }
     if count(&review["unmapped_violations"]) > 0 {
         writeln!(out,"계약에 위협 ID가 비어 있는 후보는 {}회입니다. 검토 과제는 기존 위협 분류와 점수를 그대로 둡니다.\n",n(count(&review["unmapped_violations"]))).unwrap();
@@ -119,7 +119,7 @@ pub(super) fn html(out: &mut String, review: &Value) {
             <div class="assignment"><h4>{title}</h4><p>{owner}</p><div class="volume"><b>{number}</b>회</div><p>{count_label}</p>{link}</div>
             <div class="instruction"><p>{action}</p><dl><dt>준비할 자료</dt><dd>{ev}</dd><dt>재시험 기준</dt><dd>{retest}</dd></dl>
             <details class="reference"><summary><span>{purpose}</span><span>ISO/IEC 42001 {iso}</span><span>NIST MEASURE {nist}</span></summary>
-            <p><strong>팀 가이드라인 초안</strong> {refs}</p>"#).unwrap();
+            <p><strong>보안가이드</strong> {refs}</p>"#).unwrap();
             if !rules.is_empty() {
                 write!(
                     out,
@@ -137,7 +137,7 @@ pub(super) fn html(out: &mut String, review: &Value) {
         if unmapped > 0 {
             write!(out,"<p>계약에 위협 ID가 비어 있는 후보는 {}회입니다. 위 목록은 검토할 주제와 필요한 자료를 제안합니다. 위협 분류와 점수는 등록된 근거를 따릅니다.</p>",n(unmapped)).unwrap();
         }
-        write!(out,r#"<p>팀 가이드라인 초안 {}절과 <a href="{RMF}" target="_blank" rel="noreferrer">NIST AI RMF 1.0</a>, <a href="{ISO}" target="_blank" rel="noreferrer">ISO/IEC 42001:2023</a> 부속서 B를 참조했습니다. 표준 간 연결은 <a href="{CROSSWALK}" target="_blank" rel="noreferrer">NIST 대조표</a>를 따릅니다. 표준 적합성은 별도 심사 대상입니다.</p></div>"#,esc(text(&review["section"]))).unwrap();
+        write!(out,r#"<p>{}의 {}, <a href="{RMF}" target="_blank" rel="noreferrer">NIST AI RMF 1.0</a>, <a href="{ISO}" target="_blank" rel="noreferrer">ISO/IEC 42001:2023</a> 부속서 B를 참조했습니다. 표준 간 연결은 <a href="{CROSSWALK}" target="_blank" rel="noreferrer">NIST 대조표</a>를 따릅니다. 표준 적합성은 별도 심사 대상입니다.</p></div>"#,esc(text(&review["title"])),esc(text(&review["section"]))).unwrap();
     }
     let items = guide_items(review, true);
     if !items.is_empty() {

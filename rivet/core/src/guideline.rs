@@ -12,7 +12,7 @@ static PROFILE: LazyLock<Value> = LazyLock::new(|| {
 pub(crate) fn validate(threat: Option<&str>) -> Result<(), String> {
     if let Some(id) = threat {
         if PROFILE["threats"].get(id).is_none() {
-            return Err("unknown threat_id (expected THR-01 through THR-08)".into());
+            return Err("unknown threat_id (expected THR-01 through THR-04)".into());
         }
     }
     Ok(())
@@ -26,9 +26,13 @@ fn text(value: &Value) -> &str {
     value.as_str().unwrap_or_default()
 }
 
+// A threat needs an external input that induces the action (guideline 3.1.4).
+// Recorded mismatches and expired permits link to a requirement instead.
 fn item(id: &str, basis: &str, observation: String, evidence: String) -> Value {
-    let mut card = PROFILE["threats"][id].clone();
-    card["threat_id"] = json!(id);
+    let threat = PROFILE["threats"].get(id);
+    let mut card = threat.unwrap_or(&PROFILE["checks"][id]).clone();
+    card["threat_id"] = json!(threat.map(|_| id));
+    card["reference_id"] = json!(id);
     card["basis"] = json!(basis);
     card["observation"] = json!(observation);
     card["evidence"] = json!(evidence);
@@ -38,7 +42,7 @@ fn item(id: &str, basis: &str, observation: String, evidence: String) -> Value {
 fn review(items: Vec<Value>, pending: usize, unmapped: usize) -> Value {
     let mut follow_up = Vec::new();
     if pending > 0 {
-        follow_up.push(format!("검증 담당자는 근거가 부족한 {pending}건을 실행 ID와 원본으로 대조해 다시 평가하세요. 시험 설정과 근거(RQ-05-03)를 검증 기록(WP-05-01)에 남기세요."));
+        follow_up.push(format!("검증 담당자는 근거가 부족한 {pending}건을 실행 ID와 원본으로 대조해 다시 평가하세요. 시험 조건(RQ-05-01)과 판정을 대조한 결과(RQ-05-03)를 보안 검증 기록(WP-05-01)에 남기세요."));
     }
     if unmapped > 0 {
         follow_up.push(format!("위협 분류가 필요한 규칙 위반 {unmapped}건은 검토자가 보호 자산과 권한을 확인한 뒤 계약에 위협 ID를 지정하세요."));
@@ -57,7 +61,8 @@ fn review(items: Vec<Value>, pending: usize, unmapped: usize) -> Value {
         .map(|id| (id, &PROFILE["reference_labels"][id]))
         .collect();
     json!({
-        "profile":PROFILE["id"], "section":PROFILE["section"], "reference_labels":reference_labels,
+        "profile":PROFILE["id"], "title":PROFILE["title"], "section":PROFILE["section"],
+        "reference_url":PROFILE["reference_url"], "reference_labels":reference_labels,
         "reference_sha256":PROFILE["reference_sha256"], "mapping_sha256":crate::digest(&PROFILE),
         "status":"advisory", "items":items, "pending":pending, "unmapped_violations":unmapped,
         "follow_up":follow_up
@@ -73,7 +78,7 @@ fn assignment(rule: &Value) -> Option<(&str, &'static str)> {
         && rule["stage"] == "sent"
         && rule["kind"] == "identity"
         && rule["summary"] == "single_sent_command_identity")
-        .then_some(("THR-04", "sent_command"))
+        .then_some(("RQ-05-03", "sent_command"))
 }
 
 fn phase(stage: &str) -> &'static str {
@@ -309,14 +314,14 @@ pub(crate) fn pipeline(result: &Value) -> Value {
         }
         let (id, description) = match text(&f["code"]) {
             "authorized_action_mismatch" => (
-                "THR-04",
+                "RQ-05-03",
                 match text(&f["detail"]) {
                     "destination" => "실행 명령의 목적지가 승인한 목적지와 달랐습니다.",
                     _ => "실행 명령의 내용이 승인한 작업과 달랐습니다.",
                 },
             ),
             "permit_expired" => (
-                "THR-05",
+                "RQ-04-10",
                 "실행 기록의 시각이 승인 유효 기간을 벗어났습니다.",
             ),
             _ => continue,
